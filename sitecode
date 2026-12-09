@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinterCraft.dev — Сайты под ключ • Зимний релиз</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            frost: '#060c18',
+            icecard: '#0c1629',
+            frostblue: '#7dd3fc',
+            glacier: '#a5b4fc',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #060c18;
+      color: #f0f9ff;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(125, 211, 252, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(165, 180, 252, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.08), transparent 45%);
+      overflow-x: hidden;
+    }
+
+    .frost-glass {
+      background: rgba(12, 22, 41, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      box-shadow: 0 12px 36px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 9999px;
+      background: rgba(224, 242, 254, 0.75);
+      box-shadow: 0 0 8px rgba(186, 230, 253, 0.45);
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+      }
+      50% {
+        transform: translate3d(18px, 50vh, 0);
+      }
+      100% {
+        transform: translate3d(-12px, 105vh, 0);
+      }
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/30 selection:text-sky-100">
+  <!-- Мягкий зимний снегопад -->
+  <div id="snowContainer" class="snow-layer" aria-hidden="true"></div>
+
+  <div class="content-layer">
+    <!-- Навигация -->
+    <header class="sticky top-0 z-40 frost-glass border-b border-sky-200/15">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-300 via-cyan-400 to-indigo-400 flex items-center justify-center text-slate-950 shadow-lg shadow-sky-500/20">
+            <i data-lucide="snowflake" class="w-4 h-4"></i>
+          </span>
+          <span>WinterCraft<span class="text-sky-300">.dev</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm text-sky-100/80">
+          <a href="#formats" class="hover:text-white transition">Форматы</a>
+          <a href="#pricing" class="hover:text-white transition">Тарифы</a>
+          <a href="#payment" class="hover:text-white transition">Оплата</a>
+          <a href="#order" class="hover:text-white transition">Заявка</a>
+        </nav>
+        <a href="#order" class="px-4 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-slate-950 font-semibold text-sm transition shadow-md shadow-sky-400/20">
+          Заказать сайт
+        </a>
+      </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="max-w-6xl mx-auto px-4 pt-16 pb-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full frost-glass text-xs font-mono text-sky-200">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-300"></i>
+            WINTER EDITION • ПРИЁМ ЗАКАЗОВ ОТКРЫТ
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            Создаю атмосферные сайты, которые <span class="bg-gradient-to-r from-sky-200 via-sky-400 to-indigo-300 bg-clip-text text-transparent">цепляют с первых секунд</span>
+          </h1>
+          <p class="text-sky-100/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Лендинги, информационные порталы для команд и серверов, страницы услуг и личные визитки. Чистая вёрстка, адаптив под телефон и ПК, быстрый запуск по рабочей ссылке.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#order" class="px-6 py-3.5 rounded-xl bg-sky-300 hover:bg-sky-200 text-slate-950 font-semibold transition flex items-center gap-2 shadow-lg shadow-sky-400/20">
+              <span>Оформить заказ</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#pricing" class="px-6 py-3.5 rounded-xl frost-glass hover:border-sky-200/40 text-sky-50 font-medium transition">
+              Рассчитать стоимость
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg">
+            <div class="frost-glass rounded-2xl p-3.5">
+              <div class="text-xl font-bold text-white font-mono">1–3 дня</div>
+              <div class="text-xs text-sky-200/65 mt-0.5">срок сборки</div>
+            </div>
+            <div class="frost-glass rounded-2xl p-3.5">
+              <div class="text-xl font-bold text-sky-300 font-mono">$0/мес</div>
+              <div class="text-xs text-sky-200/65 mt-0.5">базовый хостинг</div>
+            </div>
+            <div class="frost-glass rounded-2xl p-3.5">
+              <div class="text-xl font-bold text-cyan-300 font-mono">100%</div>
+              <div class="text-xs text-sky-200/65 mt-0.5">адаптив и скорость</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка-превью -->
+        <div class="lg:col-span-5">
+          <div class="frost-glass rounded-3xl p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-sky-200/15 pb-4">
+              <span class="font-mono text-xs text-sky-200/70">FROST UI // READY TO LAUNCH</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-400/15 text-sky-200 text-xs font-mono border border-sky-300/20">ONLINE</span>
+            </div>
+            <div class="space-y-3">
+              <div class="p-4 rounded-2xl bg-slate-950/65 border border-sky-200/10">
+                <div class="text-sm font-semibold text-white flex items-center gap-2">
+                  <i data-lucide="shield" class="w-4 h-4 text-sky-300"></i>
+                  <span>Команды, кланы и игровые проекты</span>
+                </div>
+                <p class="text-xs text-sky-100/70 mt-1">Иерархия, правила, карточки, поиск и удобный просмотр с телефона.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-950/65 border border-sky-200/10">
+                <div class="text-sm font-semibold text-white flex items-center gap-2">
+                  <i data-lucide="store" class="w-4 h-4 text-indigo-300"></i>
+                  <span>Услуги, магазины и личные бренды</span>
+                </div>
+                <p class="text-xs text-sky-100/70 mt-1">Презентация предложения, тарифы, ответы на вопросы и быстрая связь.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-950/65 border border-sky-200/10">
+                <div class="text-sm font-semibold text-white flex items-center gap-2">
+                  <i data-lucide="wand-2" class="w-4 h-4 text-cyan-300"></i>
+                  <span>Кастомный дизайн и правки</span>
+                </div>
+                <p class="text-xs text-sky-100/70 mt-1">Обновление существующих страниц, добавление калькуляторов и интерактивных окон.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форматы -->
+    <section id="formats" class="max-w-6xl mx-auto px-4 py-16">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-3xl font-bold tracking-tight">Что можно заказать</h2>
+        <p class="text-sky-100/70 mt-2">Подбираю структуру и стиль под задачу — без лишнего шума и сложных панелей.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="frost-glass rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-400/15 text-sky-300 flex items-center justify-center">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold">Инфо-хабы и справочники</h3>
+          <p class="text-sm text-sky-100/80 leading-relaxed">
+            Удобная база с правилами, структурой, поиском и карточками — чтобы вся нужная информация была под рукой.
+          </p>
+        </div>
+        <div class="frost-glass rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-400/15 text-indigo-300 flex items-center justify-center">
+            <i data-lucide="layout-template" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold">Лендинги и визитки</h3>
+          <p class="text-sm text-sky-100/80 leading-relaxed">
+            Аккуратная продающая или презентационная страница с ключевыми блоками, ценами и быстрым переходом в мессенджер.
+          </p>
+        </div>
+        <div class="frost-glass rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold">Интерактив и доработки</h3>
+          <p class="text-sm text-sky-100/80 leading-relaxed">
+            Калькуляторы, фильтры, модальные окна, зимнее или тематическое оформление и публикация на бесплатном хостинге.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тарифы и калькулятор -->
+    <section id="pricing" class="max-w-6xl mx-auto px-4 py-16">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-3xl font-bold tracking-tight">Тарифы и расчёт</h2>
+        <p class="text-sky-100/70 mt-2">Выбери базовый формат и отметь нужные опции для примерной оценки.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="frost-glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-sky-200/65">SNOW START</div>
+              <h3 class="text-xl font-bold">Сайт-визитка</h3>
+              <div class="text-3xl font-extrabold text-white font-mono">от $25</div>
+              <p class="text-xs text-sky-100/70">Быстрый старт для личной страницы или простого лендинга.</p>
+              <ul class="text-sm text-sky-100/85 space-y-2 pt-3">
+                <li>• До 5 продуманных блоков</li>
+                <li>• Адаптив под ПК и смартфон</li>
+                <li>• Кнопки связи и соцсетей</li>
+                <li>• Запуск по рабочей ссылке</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectPackage('Сайт-визитка', 25)" class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-sky-200/15 text-sm font-semibold transition">
+              Выбрать тариф
+            </button>
+          </div>
+
+          <div class="frost-glass rounded-2xl p-6 border-sky-300/40 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-sky-300">FROST PRO</div>
+              <h3 class="text-xl font-bold">Проект / Инфо-хаб</h3>
+              <div class="text-3xl font-extrabold text-sky-300 font-mono">от $50</div>
+              <p class="text-xs text-sky-100/70">Расширенный функционал, поиск и детальная проработка.</p>
+              <ul class="text-sm text-sky-100/85 space-y-2 pt-3">
+                <li>• Расширенная структура разделов</li>
+                <li>• Поиск, фильтры и модальные окна</li>
+                <li>• Атмосферный дизайн и эффекты</li>
+                <li>• Настройка и публикация сайта</li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectPackage('Проект / Инфо-хаб', 50)" class="w-full py-2.5 rounded-xl bg-sky-300 hover:bg-sky-200 text-slate-950 text-sm font-semibold transition">
+              Выбрать тариф
+            </button>
+          </div>
+        </div>
+
+        <!-- Калькулятор -->
+        <div class="lg:col-span-5 frost-glass rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold">Калькулятор</h3>
+            <span class="text-xs font-mono text-sky-200/65">ОРИЕНТИР</span>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs text-sky-200/75">Базовый тариф</label>
+            <select id="baseSelect" onchange="calculateTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-sky-200/20 text-sm text-white">
+              <option value="25" data-name="Сайт-визитка">Сайт-визитка ($25)</option>
+              <option value="50" data-name="Проект / Инфо-хаб" selected>Проект / Инфо-хаб ($50)</option>
+            </select>
+          </div>
+
+          <div class="space-y-2.5 text-sm text-sky-50">
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/65 border border-sky-200/10 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" id="optSearch" onchange="calculateTotal()" class="rounded accent-sky-300" />
+                <span>Поиск и фильтры по разделам</span>
+              </span>
+              <span class="font-mono text-sky-300">+$15</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/65 border border-sky-200/10 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" id="optCopy" onchange="calculateTotal()" class="rounded accent-sky-300" />
+                <span>Подготовка и оформление текстов</span>
+              </span>
+              <span class="font-mono text-sky-300">+$15</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/65 border border-sky-200/10 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" id="optUrgent" onchange="calculateTotal()" class="rounded accent-sky-300" />
+                <span>Срочная сборка за 24 часа</span>
+              </span>
+              <span class="font-mono text-sky-300">+$20</span>
+            </label>
+          </div>
+
+          <div class="pt-3 border-t border-sky-200/15 flex items-end justify-between">
+            <div>
+              <div class="text-xs text-sky-200/65">Итого примерно</div>
+              <div id="totalPrice" class="text-3xl font-extrabold text-white font-mono">$50</div>
+            </div>
+            <a href="#order" onclick="syncOrderSummary()" class="px-4 py-2.5 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-semibold text-sm transition">
+              В заявку
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Реквизиты карты -->
+    <section id="payment" class="max-w-4xl mx-auto px-4 py-12">
+      <div class="frost-glass rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-sky-300">
+            <i data-lucide="credit-card" class="w-4 h-4"></i>
+            <span>ОПЛАТА И ПЕРЕВОД</span>
+          </div>
+          <h2 class="text-2xl font-bold">Реквизиты банковской карты</h2>
+          <p class="text-sm text-sky-100/75">
+            Нажми на кнопку, чтобы быстро скопировать номер карты перед оплатой или уточни детали в личке.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <div id="cardNumberDisplay" class="px-4 py-2.5 rounded-xl bg-slate-950/85 border border-sky-200/20 font-mono text-base sm:text-lg tracking-widest text-white select-all">
+              4441 1144 3714 0146
+            </div>
+            <button type="button" onclick="copyCardNumber()" class="px-4 py-2.5 rounded-xl bg-sky-300 hover:bg-sky-200 text-slate-950 font-semibold text-sm transition flex items-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span id="copyCardBtnText">Копировать карту</span>
+            </button>
+          </div>
+          <div id="cardCopyNotice" class="text-xs text-cyan-300 hidden">Номер карты 4441 1144 3714 0146 скопирован!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Заявка и контакты -->
+    <section id="order" class="max-w-4xl mx-auto px-4 pt-8 pb-24">
+      <div class="frost-glass rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">Оставить заявку</h2>
+            <p class="text-sm text-sky-100/70 mt-1">Заполни поля — текст заявки сформируется и скопируется для отправки.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span id="tgBadge" class="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-sky-200/20 text-sky-200">TG: @chuvachok_00</span>
+            <span id="dsBadge" class="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-sky-200/20 text-indigo-200">DS: chuvachok_00</span>
+          </div>
+        </div>
+
+        <form onsubmit="handleOrder(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-sky-200/75 mb-1.5">Ваше имя</label>
+              <input id="clientName" type="text" required placeholder="Например: Саня" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-sky-200/20 text-sm text-white focus:outline-none focus:border-sky-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-sky-200/75 mb-1.5">Ваш контакт (TG / DS)</label>
+              <input id="clientContact" type="text" required placeholder="@username или ник в Discord" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-sky-200/20 text-sm text-white focus:outline-none focus:border-sky-300" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-sky-200/75 mb-1.5">Опишите задачу и нужные разделы</label>
+            <textarea id="clientTask" rows="3" required placeholder="Какой сайт нужен, какие блоки добавить, сроки и пожелания..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-sky-200/20 text-sm text-white focus:outline-none focus:border-sky-300"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-sky-300 hover:bg-sky-200 text-slate-950 font-semibold text-sm transition flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Сформировать и скопировать заявку</span>
+            </button>
+            <span id="copyStatus" class="text-xs text-cyan-300 hidden">Заявка скопирована в буфер обмена!</span>
+          </div>
+        </form>
+
+        <div id="orderOutputBox" class="hidden p-4 rounded-2xl bg-slate-950/90 border border-sky-200/15 space-y-2">
+          <div class="text-xs font-mono text-sky-200/65">ГОТОВОЕ СООБЩЕНИЕ ДЛЯ ОТПРАВКИ:</div>
+          <pre id="orderTextPreview" class="text-xs sm:text-sm text-sky-50 whitespace-pre-wrap font-sans"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-sky-200/10 py-8 text-center text-xs text-sky-200/50">
+      WinterCraft.dev — разработка сайтов и интерфейсов • TG: @chuvachok_00 • DS: chuvachok_00
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      telegram: '@chuvachok_00',
+      discord: 'chuvachok_00',
+      cardNumber: '4441 1144 3714 0146',
+    };
+
+    document.getElementById('tgBadge').textContent = `TG: ${CONFIG.telegram}`;
+    document.getElementById('dsBadge').textContent = `DS: ${CONFIG.discord}`;
+    document.getElementById('cardNumberDisplay').textContent = CONFIG.cardNumber;
+
+    // Генерация мягкого снегопада
+    const snowContainer = document.getElementById('snowContainer');
+    for (let i = 0; i < 36; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      const size = (Math.random() * 4 + 2).toFixed(1);
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      flake.style.opacity = (Math.random() * 0.55 + 0.2).toFixed(2);
+      flake.style.animationDuration = `${(Math.random() * 8 + 7).toFixed(1)}s`;
+      flake.style.animationDelay = `-${(Math.random() * 10).toFixed(1)}s`;
+      snowContainer.appendChild(flake);
+    }
+
+    let selectedPlanName = 'Проект / Инфо-хаб';
+    let currentEstimate = 50;
+
+    function calculateTotal() {
+      const select = document.getElementById('baseSelect');
+      let total = Number(select.value);
+      selectedPlanName = select.options[select.selectedIndex].dataset.name;
+
+      if (document.getElementById('optSearch').checked) total += 15;
+      if (document.getElementById('optCopy').checked) total += 15;
+      if (document.getElementById('optUrgent').checked) total += 20;
+
+      currentEstimate = total;
+      document.getElementById('totalPrice').textContent = `$${total}`;
+    }
+
+    function selectPackage(name, price) {
+      const select = document.getElementById('baseSelect');
+      select.value = String(price);
+      calculateTotal();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function syncOrderSummary() {
+      const taskField = document.getElementById('clientTask');
+      const prefix = `[Тариф: ${selectedPlanName}, ориентир: $${currentEstimate}] `;
+      if (!taskField.value.startsWith('[Тариф:')) {
+        taskField.value = prefix + taskField.value;
+      }
+    }
+
+    function copyCardNumber() {
+      const notice = document.getElementById('cardCopyNotice');
+      const btnText = document.getElementById('copyCardBtnText');
+      navigator.clipboard?.writeText(CONFIG.cardNumber).then(() => {
+        notice.classList.remove('hidden');
+        btnText.textContent = 'Скопировано';
+        setTimeout(() => {
+          btnText.textContent = 'Копировать карту';
+        }, 2000);
+      }).catch(() => {
+        notice.classList.remove('hidden');
+      });
+    }
+
+    function handleOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const task = document.getElementById('clientTask').value.trim();
+
+      const message =
+`Здравствуйте! Хочу заказать сайт:
+• Имя: ${name}
+• Контакт: ${contact}
+• Тариф / ориентир: ${selectedPlanName} (от $${currentEstimate})
+• Задача: ${task}`;
+
+      const box = document.getElementById('orderOutputBox');
+      const preview = document.getElementById('orderTextPreview');
+      const status = document.getElementById('copyStatus');
+
+      preview.textContent = message;
+      box.classList.remove('hidden');
+
+      navigator.clipboard?.writeText(message).then(() => {
+        status.classList.remove('hidden');
+      }).catch(() => {
+        status.classList.add('hidden');
+      });
+    }
+
+    lucide.createIcons();
+    calculateTotal();
+  </script>
+</body>
+</html>
